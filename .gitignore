@@ -20,7 +20,7 @@ results/
 figures/
 
 # Bulk data & features (sync via scp/rsync, not git)
-Data/
+Data/*
 !Data/data.py
 
 # Vendored hnswlib clone (use pip install hnswlib on server)
