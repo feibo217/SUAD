@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Training outputs (regenerate on server or copy separately)
+logs/
+checkpoints/
+result/
+results/
+figures/
+
+# Bulk data & features (sync via scp/rsync, not git)
+Data/
+!Data/data.py
+
+# Vendored hnswlib clone (use pip install hnswlib on server)
+hnswlib/
+
+# Model weights
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.npz
+*.npy
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,99 @@
+seed: 100
+batch_size: 32
+num_workers: 0
+use_cuda: True
+weight_decay: 0
+Learning_rate: 5e-5
+Epoch: 50
+predict_task: 'Classification'
+Patient_test: False
+s1s2t1_crossdomain: True
+method: KPGT_Variance_CrossATT
+
+DATA:
+  expdim_reduce_method: Variance
+  drug_feature_method: KPGT
+  variances_dim: 800
+  GCN_max_drug_nodes: 290
+  GCN_node_in_feats: 75
+  GCN_node_in_embedding: 128
+  GCN_drug_padding: True
+  GCN_drug_hidden_layer: [128, 128, 128]
+  correlation_dim: 799
+
+MODEL:
+  attention_dim_size: 32
+  HSIC_loss_weight: 0
+  Kernel_bandwidth: 1
+
+MCAN:
+  IFATT: True
+  LAYER: 1
+  HIDDEN_SIZE: 16
+  MULTI_HEAD: 2
+  DROPOUT_R: 0
+  FF_SIZE: 32
+  HIDDEN_SIZE_HEAD: 8
+
+AL:
+  AL_TASK: True
+  total_budget: 2000
+  num_rounds: 10
+  Lambda: 10
+  retrain: True
+  Cold_start: False
+  AL_START_DATA: 100
+  AL_START_Epoch: 20
+  AL_early_stop_num: 5
+  uncertainty_range: 0.05
+  certainty_range: 0.1
+  KMeans_center_nums: 500
+  certainty_confidence: 1
+  # SUAD_1: 多轮 certainty_set 与当轮不确定性融合选样
+  certainty_hist_weight: 0.3
+  certainty_confident_penalty: 0.2
+  certainty_medium_weight: 0.1
+  certainty_candidate_min_ratio: 0.05
+  certainty_candidate_batch_mult: 10
+  Pseudo_task: True
+  Pseudo_lambda: 0.2
+  diversity_method: 'KMeans'
+  HNSW_n_neighbors: 5000
+  imbalance_strategy: False
+  cold_start_strategy: 'uncertainty'
+
+DA:
+  DA_TASK: True
+  DA_method: 'MMD'
+  MMD_Epoch: 10
+  lambda_mmd: 1.0
+  lambda_ent: 0.1
+  MME_Epoch: 10
+  Source_domain_s1: 's1'
+  Target_doamin_t1: 't1'
+  DA_weight_decay: 0.0001
+  DA_lr: 1e-4
+  train_data_num: 12000
+  test_data_num: 1500
+  val_data_num: 1500
+  evalue_on_target: True
+
+SUAD_NR:
+  enabled: false
+  nr_loss:
+    enabled: false
+    alpha: 0.1
+    beta: 1.0
+    domain_rho:
+      cell_line: 0.95
+      organoid: 0.85
+  scale_adapter:
+    enabled: false
+    thresholds: {large: 5000, medium: 500}
+
+exp3_inference:
+  ckpt_path: ''
+  patient_dataset: 'Patient_COAD_TPM_GDSC'
+  n_bootstrap: 10
+
+seeds: [42, 100, 2024]

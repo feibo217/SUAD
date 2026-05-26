@@ -1,0 +1,9 @@
+base_learner: 'SimpleMLP'
+MCAN:
+  IFATT: False
+  LAYER: 1
+  HIDDEN_SIZE: 16
+  MULTI_HEAD: 2
+  DROPOUT_R: 0
+  FF_SIZE: 32
+  HIDDEN_SIZE_HEAD: 8

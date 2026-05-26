@@ -1,0 +1,17 @@
+AL_START: 'SUAD_1'
+
+SUAD_NR:
+  enabled: true
+  nr_loss:
+    enabled: true
+    alpha: 0.1
+    beta: 1.0
+    domain_rho:
+      cell_line: 0.95
+      organoid: 0.85
+  scale_adapter:
+    enabled: true
+    thresholds: {large: 5000, medium: 500}
+
+DA:
+  DA_method: 'MMD'

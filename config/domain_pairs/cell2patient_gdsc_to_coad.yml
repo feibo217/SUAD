@@ -1,0 +1,12 @@
+DATA:
+  source_data_name: 'GDSC2_AUC'
+  split_task: 'split_data'
+
+DA:
+  Source_domain_s1: 's1'
+  Target_doamin_t1: 't1'
+
+domain_meta:
+  source_type: cell_line
+  target_type: patient
+  target_dataset: 'Patient_COAD_TPM_GDSC'
